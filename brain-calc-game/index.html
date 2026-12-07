@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>BrainCalc — Kids Mental Math Game</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="space">
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div id="app" class="app-shell">
+    <!-- Top Utility Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">🧮</span>
+        <div>
+          <h1 class="brand-title">BrainCalc</h1>
+          <p class="brand-subtitle" id="active-profile-pill">👦 Kid 1</p>
+        </div>
+      </div>
+
+      <div class="top-stats" aria-label="Player stats">
+        <div class="stat-pill coin-pill" title="Coins">
+          <span aria-hidden="true">🪙</span>
+          <span id="total-coins">0</span>
+        </div>
+        <div class="stat-pill" title="Daily Streak">
+          <span aria-hidden="true">🔥</span>
+          <span id="daily-streak-top">0</span>
+        </div>
+        <div class="stat-pill" title="Total Stars">
+          <span aria-hidden="true">⭐</span>
+          <span id="total-stars">0</span>
+        </div>
+        <div class="stat-pill hide-xs" title="Best Score">
+          <span aria-hidden="true">🏆</span>
+          <span id="best-score">0</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-parents" class="icon-btn" type="button" title="Parent Corner & Profiles">
+          👨‍👩‍👧 <span class="btn-label" data-i18n="parentsBtn">Parents</span>
+        </button>
+        <button id="btn-shop" class="icon-btn" type="button" title="Shop & Badges">
+          🛍️ <span class="btn-label" data-i18n="shopBtn">Shop</span>
+        </button>
+        <button id="btn-install-app" class="icon-btn primary-pill hidden" type="button" title="Install App">
+          📲 <span class="btn-label" data-i18n="installBtn">Install</span>
+        </button>
+        <button id="btn-sound" class="icon-btn" type="button" title="Toggle Sound" aria-label="Toggle Sound">
+          🔊
+        </button>
+        <button id="btn-settings" class="icon-btn" type="button" title="Game Settings" aria-label="Open Settings">
+          ⚙️
+        </button>
+        <button id="btn-fullscreen" class="icon-btn primary-pill" type="button" title="Toggle Fullscreen (F)">
+          ⛶ <span class="btn-label" data-i18n="fullscreenBtn">Fullscreen</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HOME / LEVEL SELECT SCREEN -->
+    <main id="screen-home" class="screen active">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <span class="hero-tag" data-i18n="heroTag">8 Levels + 9 Brain Modes • +, −, ×, ÷</span>
+          <h2 data-i18n="heroTitle">Level Up Your Mental Math!</h2>
+          <p data-i18n="heroDesc">
+            Begin at Level 1 (0–10), beat Boss Waves, challenge a friend in 2-Player Battle, or sharpen skills across Speed, Daily, Memory, Cafe &amp; BODMAS!
+          </p>
+          <div class="hero-cta-row">
+            <button id="btn-play-next" class="cta-btn" type="button">
+              ▶ <span data-i18n="playLevelBtn">Play Level</span> <span id="next-level-num">1</span>
+            </button>
+            <button id="btn-mode-battle" class="battle-cta-btn" type="button">
+              ⚔️ <span data-i18n="battleBtn">2-Player Battle</span>
+            </button>
+            <button id="btn-open-settings-hero" class="secondary-btn" type="button">
+              ⚙️ <span id="hero-mode-label">Calculator</span> • <span id="hero-flow-label">Qualify Mode</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUICK BRAIN MODES -->
+      <section class="modes-section">
+        <div class="section-head">
+          <h3 data-i18n="brainModesTitle">Brain &amp; Math Modes</h3>
+          <span class="muted-text" data-i18n="brainModesHint">Earn 🪙 Coins &amp; Badges!</span>
+        </div>
+        <div class="modes-grid">
+          <button id="btn-mode-daily" class="mode-card mode-daily" type="button">
+            <div class="mode-card-top">
+              <span class="mode-icon">🔥</span>
+              <span id="daily-status-pill" class="mode-pill">Today</span>
+            </div>
+            <div class="mode-title" data-i18n="modeDailyTitle">Daily Challenge</div>
+            <div class="mode-sub" id="daily-sub-text">15 Qs • 🔥 0d</div>
+          </button>
+
+          <button id="btn-mode-speed" class="mode-card mode-speed" type="button">
+            <div class="mode-card-top">
+              <span class="mode-icon">⚡</span>
+              <span class="mode-pill" id="speed-best-pill">Best: 0</span>
+            </div>
+            <div class="mode-title" data-i18n="modeSpeedTitle">60s Speed Attack</div>
+            <div class="mode-sub" data-i18n="modeSpeedSub">Max score in 60 sec</div>
+          </button>
+
+          <button id="btn-mode-tables" class="mode-card mode-tables" type="button">
+            <div class="mode-card-top">
+              <span class="mode-icon">✖️</span>
+              <span class="mode-pill">2–20</span>
+            </div>
+            <div class="mode-title" data-i18n="modeTablesTitle">Tables Practice</div>
+            <div class="mode-sub" data-i18n="modeTablesSub">Master 2 to 20 tables</div>
+          </button>
+
+          <button id="btn-mode-missing" class="mode-card mode-missing" type="button">
+            <div class="mode-card-top">
+              <span class="mode-icon">❓</span>
+              <span class="mode-pill">7×?=56</span>
+            </div>
+            <div class="mode-title" data-i18n="modeMissingTitle">Missing Number</div>
+            <div class="mode-sub" data-i18n="modeMissingSub">Find the hidden digit</div>
+          </button>
+
+          <button id="btn-mode-pattern" class="mode-card mode-pattern" type="button">
+            <div class="mode-card-top">
+              <span class="mode-icon">🧠</span>
+              <span class="mode-pill">Memory</span>
+            </div>
+            <div class="mode-title" data-i18n="modePatternTitle">Memory &amp; Pattern</div>
+            <div class="mode-sub" data-i18n="modePatternSub">Series &amp; recall</div>
+          </button>
+
+          <button id="btn-mode-compare" class="mode-card mode-compare" type="button">
+            <div class="mode-card-top">
+              <span class="mode-icon">⚖️</span>
+              <span class="mode-pill">&lt; = &gt;</span>
+            </div>
+            <div class="mode-title" data-i18n="modeCompareTitle">Compare Fast</div>
+            <div class="mode-sub" data-i18n="modeCompareSub">Which side is bigger?</div>
+          </button>
+
+          <button id="btn-mode-word" class="mode-card mode-word" type="button">
+            <div class="mode-card-top">
+              <span class="mode-icon">🛒</span>
+              <span class="mode-pill">Cafe</span>
+            </div>
+            <div class="mode-title" data-i18n="modeWordTitle">Cafe &amp; Stories</div>
+            <div class="mode-sub" data-i18n="modeWordSub">Bills &amp; word problems</div>
+          </button>
+
+          <button id="btn-mode-advanced" class="mode-card mode-advanced" type="button">
+            <div class="mode-card-top">
+              <span class="mode-icon">🔢</span>
+              <span class="mode-pill">BODMAS</span>
+            </div>
+            <div class="mode-title" data-i18n="modeAdvTitle">BODMAS &amp; %</div>
+            <div class="mode-sub" data-i18n="modeAdvSub">Mixed ops, % &amp; fractions</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- CLASSIC LEVELS -->
+      <section class="levels-section">
+        <div class="section-head">
+          <h3 data-i18n="chooseLevelTitle">Classic Levels</h3>
+          <span id="unlock-summary" class="muted-text">Level 1 of 8 Unlocked</span>
+        </div>
+        <div id="levels-grid" class="levels-grid"></div>
+      </section>
+    </main>
+
+    <!-- GAMEPLAY SCREEN -->
+    <main id="screen-game" class="screen">
+      <!-- 2-Player Score Strip (hidden in solo mode) -->
+      <div id="battle-hud" class="battle-hud hidden">
+        <div id="p1-pill" class="player-pill p1 active">
+          <span>🔵 <strong id="p1-name-lbl">Player 1</strong></span>
+          <span id="p1-score-lbl">0</span>
+        </div>
+        <div class="vs-tag">VS</div>
+        <div id="p2-pill" class="player-pill p2">
+          <span>🟠 <strong id="p2-name-lbl">Player 2</strong></span>
+          <span id="p2-score-lbl">0</span>
+        </div>
+      </div>
+
+      <div class="game-hud">
+        <button id="btn-back-home" class="hud-btn" type="button" title="Back to Home">
+          ← <span data-i18n="backHomeBtn">Home</span>
+        </button>
+
+        <div class="hud-center">
+          <div class="level-chip">
+            <span id="hud-level-name">Level 1</span>
+            <span id="hud-level-range" class="range-tag">0–10</span>
+          </div>
+          <div class="progress-wrap" aria-label="Question progress">
+            <div id="progress-bar" class="progress-bar"></div>
+          </div>
+          <span id="hud-progress-text" class="progress-text">1 / 20</span>
+        </div>
+
+        <div class="hud-right">
+          <div id="hud-hearts" class="hearts" aria-label="Lives remaining">❤️❤️❤️</div>
+          <div id="hud-streak" class="streak-badge hidden">🔥 0x</div>
+          <div class="score-chip">
+            <span class="score-label">🪙</span>
+            <span id="hud-coins">0</span>
+          </div>
+          <div class="score-chip">
+            <span class="score-label" data-i18n="scoreLabel">Score</span>
+            <span id="hud-score">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timer Strip -->
+      <div id="timer-strip" class="timer-strip">
+        <div id="timer-fill" class="timer-fill"></div>
+      </div>
+
+      <!-- Calculator Body -->
+      <section class="calculator-chassis" aria-label="Calculator Game Console">
+        <!-- LCD Screen -->
+        <div class="lcd-bezel">
+          <div id="lcd-screen" class="lcd-screen">
+            <div class="lcd-meta">
+              <span id="lcd-mode-pill" class="lcd-pill">KEYPAD</span>
+              <span id="mascot-badge" class="mascot-badge">🦉 <span id="mascot-mood">Ready!</span></span>
+              <span id="lcd-timer-text" class="lcd-timer">∞</span>
+            </div>
+
+            <!-- Standard / Missing / Compare Equation Row -->
+            <div id="equation-row" class="equation-row">
+              <span id="eq-left" class="eq-num">5</span>
+              <span id="eq-op" class="eq-op">+</span>
+              <span id="eq-right" class="eq-num">3</span>
+              <span id="eq-equals" class="eq-eq">=</span>
+              <span id="eq-result" class="eq-answer placeholder">?</span>
+            </div>
+
+            <!-- Story / Pattern / Memory Prompt Box -->
+            <div id="prompt-display" class="prompt-display hidden">
+              <div id="prompt-text" class="prompt-text">2, 4, 6, ?</div>
+              <div id="prompt-answer-box" class="prompt-answer-box">?</div>
+            </div>
+
+            <div id="lcd-feedback" class="lcd-feedback" aria-live="polite">
+              Tap calculator keys or use keyboard
+            </div>
+          </div>
+        </div>
+
+        <!-- Power-ups Strip -->
+        <div id="powerups-bar" class="powerups-bar" role="group" aria-label="Power-ups">
+          <button id="btn-pu-freeze" class="pu-btn" type="button" title="Freeze or +10s Time">
+            ❄️ <span data-i18n="puFreeze">Freeze</span> <span class="pu-cost">🪙20</span>
+          </button>
+          <button id="btn-pu-fifty" class="pu-btn" type="button" title="50-50 / Reveal Digit">
+            ✂️ <span>50-50</span> <span class="pu-cost">🪙15</span>
+          </button>
+          <button id="btn-pu-life" class="pu-btn" type="button" title="Add 1 Heart">
+            ❤️ <span data-i18n="puLife">+Life</span> <span class="pu-cost">🪙25</span>
+          </button>
+        </div>
+
+        <!-- Input Area 1: Calculator Keypad -->
+        <div id="keypad-panel" class="keypad-grid" role="group" aria-label="Calculator Keypad">
+          <button class="calc-key" data-digit="7" type="button">7</button>
+          <button class="calc-key" data-digit="8" type="button">8</button>
+          <button class="calc-key" data-digit="9" type="button">9</button>
+          <button class="calc-key fn-key" data-action="backspace" type="button" title="Backspace">⌫</button>
+
+          <button class="calc-key" data-digit="4" type="button">4</button>
+          <button class="calc-key" data-digit="5" type="button">5</button>
+          <button class="calc-key" data-digit="6" type="button">6</button>
+          <button class="calc-key fn-key clear-key" data-action="clear" type="button" title="Clear (Esc)">C</button>
+
+          <button class="calc-key" data-digit="1" type="button">1</button>
+          <button class="calc-key" data-digit="2" type="button">2</button>
+          <button class="calc-key" data-digit="3" type="button">3</button>
+          <button class="calc-key enter-key tall-enter" data-action="submit" type="button" title="Check Answer (Enter)">=</button>
+
+          <button class="calc-key zero-key" data-digit="0" type="button">0</button>
+          <button class="calc-key hint-key" data-action="hint" type="button" title="Show Hint (H)">💡 <span data-i18n="hintBtn">Hint</span></button>
+        </div>
+
+        <!-- Input Area 2: 4 Options (MCQ) -->
+        <div id="options-panel" class="options-grid hidden" role="group" aria-label="Answer Options"></div>
+
+        <!-- Input Area 3: Compare (<, =, >) -->
+        <div id="compare-panel" class="compare-grid hidden" role="group" aria-label="Compare Symbols">
+          <button class="compare-btn" data-cmp="<" type="button"><span class="cmp-key">1</span>&lt;</button>
+          <button class="compare-btn" data-cmp="=" type="button"><span class="cmp-key">2</span>=</button>
+          <button class="compare-btn" data-cmp=">" type="button"><span class="cmp-key">3</span>&gt;</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 2-PLAYER SETUP MODAL -->
+  <div id="modal-battle" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="battle-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="battle-modal-title">⚔️ <span data-i18n="battleBtn">2-Player Battle</span></h2>
+        <button id="btn-close-battle" class="close-x" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="settings-body">
+        <div class="setting-group">
+          <label class="setting-label" for="input-p1-name" data-i18n="p1Label">Player 1 Name</label>
+          <input id="input-p1-name" class="text-input" type="text" maxlength="14" value="Player 1" />
+        </div>
+        <div class="setting-group">
+          <label class="setting-label" for="input-p2-name" data-i18n="p2Label">Player 2 Name</label>
+          <input id="input-p2-name" class="text-input" type="text" maxlength="14" value="Player 2" />
+        </div>
+        <div class="setting-group">
+          <label class="setting-label" data-i18n="battleDiffLabel">Difficulty Range</label>
+          <div class="segmented-control" id="battle-tier-select">
+            <button type="button" class="seg-btn active" data-value="2">0–20</button>
+            <button type="button" class="seg-btn" data-value="3">20–50</button>
+            <button type="button" class="seg-btn" data-value="4">50–100</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-start-battle" class="cta-btn full-width" type="button" data-i18n="startBattleBtn">Start Battle (10 Turns)!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARENT CORNER & PROFILES MODAL -->
+  <div id="modal-parents" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="parents-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="parents-title">👨‍👩‍👧 <span data-i18n="parentsTitle">Parent Corner &amp; Profiles</span></h2>
+        <button id="btn-close-parents" class="close-x" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="parent-pin-gate" class="pin-gate hidden">
+        <p class="setting-hint" data-i18n="enterPinPrompt">Enter 4-digit Parent PIN to unlock:</p>
+        <div class="pin-row">
+          <input id="input-pin-verify" class="text-input pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" />
+          <button id="btn-verify-pin" class="cta-btn" type="button" data-i18n="unlockBtn">Unlock</button>
+        </div>
+        <p id="pin-error-msg" class="pin-error hidden">Incorrect PIN</p>
+      </div>
+
+      <!-- Parent Body -->
+      <div id="parent-body" class="settings-body">
+        <!-- Profiles -->
+        <div class="setting-group">
+          <label class="setting-label" data-i18n="profilesLabel">Kid Profiles</label>
+          <div id="profiles-list" class="profiles-list"></div>
+          <div class="add-profile-row">
+            <input id="input-new-profile" class="text-input" type="text" maxlength="14" placeholder="Add kid name..." />
+            <button id="btn-add-profile" class="secondary-btn" type="button">+ Add</button>
+          </div>
+        </div>
+
+        <!-- Operation Progress Report -->
+        <div class="setting-group">
+          <div class="row-between">
+            <label class="setting-label" data-i18n="reportLabel">Skill Progress Report</label>
+            <span id="weak-op-tag" class="mode-pill">Balanced</span>
+          </div>
+          <div id="op-report-grid" class="op-report-grid"></div>
+        </div>
+
+        <!-- Adaptive Difficulty -->
+        <div class="setting-group row-between">
+          <div>
+            <label class="setting-label" for="toggle-adaptive" data-i18n="adaptiveLabel">Adaptive Difficulty</label>
+            <p class="setting-hint" data-i18n="adaptiveHint">Focus more on weaker operations automatically</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-adaptive" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <!-- Parent PIN Setup -->
+        <div class="setting-group">
+          <label class="setting-label" for="input-set-pin" data-i18n="pinSetLabel">Parent PIN Lock (Optional)</label>
+          <div class="pin-row">
+            <input id="input-set-pin" class="text-input pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" />
+            <button id="btn-save-pin" class="secondary-btn" type="button" data-i18n="savePinBtn">Set PIN</button>
+            <button id="btn-clear-pin" class="danger-btn" type="button" data-i18n="clearPinBtn">Remove</button>
+          </div>
+        </div>
+
+        <!-- Certificate & Local Backup -->
+        <div class="parent-actions-row">
+          <button id="btn-print-cert" class="cta-btn" type="button">🎓 <span data-i18n="printCertBtn">Print Certificate</span></button>
+          <button id="btn-export-backup" class="secondary-btn" type="button">💾 <span data-i18n="backupBtn">Save Backup</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOP & BADGES MODAL -->
+  <div id="modal-shop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shop-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="shop-title">🛍️ <span data-i18n="shopModalTitle">Shop &amp; Badges</span></h2>
+        <button id="btn-close-shop" class="close-x" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="shop-balance">
+        <span>🪙 <strong id="shop-coins-val">0</strong></span>
+        <span id="shop-badges-count" class="muted-text">0 / 7 Badges</span>
+      </div>
+
+      <div class="shop-section">
+        <h4 data-i18n="themesTitle">App Themes</h4>
+        <div id="shop-themes-grid" class="shop-grid"></div>
+      </div>
+
+      <div class="shop-section">
+        <h4 data-i18n="mascotsTitle">Mascot Buddies</h4>
+        <div id="shop-mascots-grid" class="shop-grid"></div>
+      </div>
+
+      <div class="shop-section">
+        <h4 data-i18n="badgesTitle">Achievements / Badges (+15 🪙 each)</h4>
+        <div id="badges-grid" class="badges-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLES PICKER MODAL -->
+  <div id="modal-tables" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tables-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="tables-title">✖️ <span data-i18n="tablesModalTitle">Choose Table (2 to 20)</span></h2>
+        <button id="btn-close-tables" class="close-x" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="setting-hint" data-i18n="tablesModalHint">Pick any single table or Mixed 2–20 (20 fresh questions)!</p>
+      <div id="tables-grid" class="tables-grid"></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settings-title">⚙️ <span data-i18n="settingsTitle">Game Settings</span></h2>
+        <button id="btn-close-settings" class="close-x" type="button" aria-label="Close Settings">✕</button>
+      </div>
+
+      <div class="settings-body">
+        <!-- Language Switch -->
+        <div class="setting-group">
+          <label class="setting-label" data-i18n="langLabel">Language / भाषा</label>
+          <div class="segmented-control" id="setting-language">
+            <button type="button" class="seg-btn active" data-value="en">English</button>
+            <button type="button" class="seg-btn" data-value="hinglish">Hinglish</button>
+            <button type="button" class="seg-btn" data-value="hi">हिंदी</button>
+          </div>
+        </div>
+
+        <!-- Answer Input Mode -->
+        <div class="setting-group">
+          <label class="setting-label" data-i18n="inputModeLabel">Answer Input Mode</label>
+          <p class="setting-hint" data-i18n="inputModeHint">Choose how kids answer questions (physical keyboard works in both!)</p>
+          <div class="segmented-control" id="setting-input-mode">
+            <button type="button" class="seg-btn active" data-value="keypad" data-i18n="keypadOpt">
+              🔢 Calculator Keypad
+            </button>
+            <button type="button" class="seg-btn" data-value="options" data-i18n="optionsOpt">
+              🎯 4 Options (MCQ)
+            </button>
+          </div>
+        </div>
+
+        <!-- Auto-Submit -->
+        <div class="setting-group row-between" id="auto-submit-row">
+          <div>
+            <label class="setting-label" for="toggle-auto-submit" data-i18n="autoCheckLabel">Auto-Check Answer</label>
+            <p class="setting-hint" data-i18n="autoCheckHint">Accept immediately when correct digits are typed</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-auto-submit" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <!-- Level Progression vs Unlimited Mode -->
+        <div class="setting-group row-between">
+          <div>
+            <label class="setting-label" for="toggle-level-finish" data-i18n="levelFinishLabel">Level Finish &amp; Next Level Prompt</label>
+            <p class="setting-hint" data-i18n="levelFinishHint">ON: Finish level after 20+ Qs &amp; choose Continue or Next Level. OFF: Unlimited Qs.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-level-finish" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <!-- Background Music & Voice Feedback -->
+        <div class="setting-group row-between">
+          <div>
+            <label class="setting-label" for="toggle-music" data-i18n="musicLabel">Background Music</label>
+            <p class="setting-hint" data-i18n="musicHint">Gentle calm melody while playing</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-music" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-group row-between">
+          <div>
+            <label class="setting-label" for="toggle-voice" data-i18n="voiceLabel">Voice Praise</label>
+            <p class="setting-hint" data-i18n="voiceHint">Speak encouraging words on correct answers</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-voice" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <!-- Timer Speed -->
+        <div class="setting-group">
+          <label class="setting-label" data-i18n="timerLabel">Question Timer</label>
+          <div class="segmented-control" id="setting-timer-mode">
+            <button type="button" class="seg-btn" data-value="0" data-i18n="timerRelaxed">🧘 Relaxed</button>
+            <button type="button" class="seg-btn active" data-value="20">⏱️ 20s</button>
+            <button type="button" class="seg-btn" data-value="10">⚡ 10s</button>
+          </div>
+        </div>
+
+        <!-- Operations Filter -->
+        <div class="setting-group">
+          <label class="setting-label" data-i18n="opsLabel">Operations Included</label>
+          <div class="ops-toggles" id="setting-operations">
+            <button type="button" class="op-chip active" data-op="+">+ Add</button>
+            <button type="button" class="op-chip active" data-op="-">− Subtract</button>
+            <button type="button" class="op-chip active" data-op="*">× Multiply</button>
+            <button type="button" class="op-chip active" data-op="/">÷ Divide</button>
+          </div>
+        </div>
+
+        <!-- Reset Progress -->
+        <div class="setting-group row-between danger-zone">
+          <div>
+            <label class="setting-label" data-i18n="resetLabel">Reset Progress</label>
+            <p class="setting-hint" data-i18n="resetHint">Clear active profile stars, coins, scores, and levels</p>
+          </div>
+          <button id="btn-reset-progress" type="button" class="danger-btn" data-i18n="resetBtn">Reset</button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-save-settings" class="cta-btn full-width" type="button" data-i18n="doneBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL SUMMARY MODAL -->
+  <div id="modal-result" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-card result-card">
+      <div id="result-stars" class="result-stars">⭐⭐⭐</div>
+      <h2 id="result-title">Level Complete!</h2>
+      <p id="result-subtitle" class="result-subtitle">Awesome mental math!</p>
+
+      <div class="result-metrics">
+        <div class="metric-box">
+          <span class="metric-val" id="res-score">0</span>
+          <span class="metric-lbl" data-i18n="scoreLabel">Score</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-val" id="res-accuracy">100%</span>
+          <span class="metric-lbl" data-i18n="accuracyLabel">Accuracy</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-val" id="res-coins">+0</span>
+          <span class="metric-lbl" data-i18n="coinsEarnedLabel">Coins</span>
+        </div>
+      </div>
+
+      <div id="mistake-review" class="mistake-review hidden">
+        <h4 data-i18n="mistakeTitle">Practice These Again:</h4>
+        <ul id="mistake-list"></ul>
+      </div>
+
+      <div class="result-actions">
+        <button id="btn-res-home" class="secondary-btn" type="button" data-i18n="levelsBtn">Home</button>
+        <button id="btn-res-share" class="secondary-btn" type="button">📤 <span data-i18n="shareBtn">Share Card</span></button>
+        <button id="btn-res-continue" class="secondary-btn" type="button">↻ Continue</button>
+        <button id="btn-res-next" class="cta-btn" type="button">Next Level →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINTABLE CERTIFICATE (Shown only during print) -->
+  <section id="print-certificate" class="print-certificate" aria-hidden="true">
+    <div class="cert-border">
+      <div class="cert-badge">🏆</div>
+      <h1>BrainCalc Achievement Certificate</h1>
+      <p class="cert-sub">Proudly Presented To</p>
+      <h2 id="cert-kid-name">Kid 1</h2>
+      <p id="cert-summary-line">For outstanding mental math achievement!</p>
+      <div class="cert-stats">
+        <div><span>Level Unlocked</span><strong id="cert-level">Level 1</strong></div>
+        <div><span>Total Stars</span><strong id="cert-stars">0 ⭐</strong></div>
+        <div><span>Best Score</span><strong id="cert-score">0</strong></div>
+      </div>
+      <div class="cert-footer">
+        <span id="cert-date">Date: —</span>
+        <span>BrainCalc Sharp Mind Academy 🧮</span>
+      </div>
+    </div>
+  </section>
+
+  <script src="game.js"></script>
+</body>
+</html>
