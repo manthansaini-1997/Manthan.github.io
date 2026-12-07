@@ -81,6 +81,9 @@
             <button id="btn-play-next" class="cta-btn" type="button">
               ▶ <span data-i18n="playLevelBtn">Play Level</span> <span id="next-level-num">1</span>
             </button>
+            <button id="btn-mode-pro" class="pro-cta-btn" type="button">
+              🔥 <span data-i18n="proBtn">PRO Mode</span>
+            </button>
             <button id="btn-mode-battle" class="battle-cta-btn" type="button">
               ⚔️ <span data-i18n="battleBtn">2-Player Battle</span>
             </button>
@@ -272,8 +275,8 @@
           <button id="btn-pu-fifty" class="pu-btn" type="button" title="50-50 / Reveal Digit">
             ✂️ <span>50-50</span> <span class="pu-cost">🪙15</span>
           </button>
-          <button id="btn-pu-life" class="pu-btn" type="button" title="Add 1 Heart">
-            ❤️ <span data-i18n="puLife">+Life</span> <span class="pu-cost">🪙25</span>
+          <button id="btn-pu-skip" class="pu-btn" type="button" title="Skip Hard Question">
+            ⏭️ <span data-i18n="puSkip">Skip</span> <span class="pu-cost">🪙25</span>
           </button>
         </div>
 
@@ -509,6 +512,20 @@
             <input type="checkbox" id="toggle-level-finish" checked />
             <span class="slider"></span>
           </label>
+        </div>
+
+        <!-- On Wrong Answer (Mistake Rule) -->
+        <div class="setting-group">
+          <label class="setting-label" data-i18n="mistakeRuleLabel">On Wrong Answer</label>
+          <p class="setting-hint" data-i18n="mistakeRuleHint">Choose what happens when a question is answered wrong</p>
+          <div class="segmented-control" id="setting-mistake-rule">
+            <button type="button" class="seg-btn active" data-value="retry" data-i18n="mistakeRetryOpt">
+              🔁 Retry Same Q
+            </button>
+            <button type="button" class="seg-btn" data-value="extra" data-i18n="mistakeExtraOpt">
+              ➕ +1 Extra Q
+            </button>
+          </div>
         </div>
 
         <!-- Background Music & Voice Feedback -->

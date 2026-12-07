@@ -1568,6 +1568,23 @@ body {
   box-shadow: 0 2px 0 #be185d;
 }
 
+.pro-cta-btn {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: #fff;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  box-shadow: 0 5px 0 #7f1d1d, 0 8px 18px rgba(239, 68, 68, 0.3);
+  cursor: pointer;
+}
+
+.pro-cta-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #7f1d1d;
+}
+
 .battle-hud {
   width: 100%;
   max-width: 540px;

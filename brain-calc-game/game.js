@@ -53,6 +53,7 @@
       heroTitle: "Level Up Your Mental Math!",
       heroDesc: "Begin at Level 1 (0–10), beat Boss Waves, challenge a friend in 2-Player Battle, or sharpen skills across Speed, Daily, Memory, Cafe & BODMAS!",
       playLevelBtn: "Play Level",
+      proBtn: "PRO Mode",
       battleBtn: "2-Player Battle",
       brainModesTitle: "Brain & Math Modes",
       brainModesHint: "Earn 🪙 Coins & Badges!",
@@ -77,7 +78,7 @@
       accuracyLabel: "Accuracy",
       coinsEarnedLabel: "Coins",
       puFreeze: "Freeze",
-      puLife: "+Life",
+      puSkip: "Skip",
       hintBtn: "Hint",
       p1Label: "Player 1 Name",
       p2Label: "Player 2 Name",
@@ -111,6 +112,10 @@
       autoCheckHint: "Accept immediately when correct digits are typed",
       levelFinishLabel: "Level Finish & Next Level Prompt",
       levelFinishHint: "ON: Finish level after 20+ Qs & choose Continue or Next Level. OFF: Unlimited Qs.",
+      mistakeRuleLabel: "On Wrong Answer",
+      mistakeRuleHint: "Choose what happens when a question is answered wrong",
+      mistakeRetryOpt: "🔁 Retry Same Q",
+      mistakeExtraOpt: "➕ +1 Extra Q",
       musicLabel: "Background Music",
       musicHint: "Gentle calm melody while playing",
       voiceLabel: "Voice Praise",
@@ -144,6 +149,7 @@
       heroTitle: "Apna Mental Math Strong Banao!",
       heroDesc: "Level 1 (0–10) se Mental Legend tak jao! Boss Waves, 2-Player Battle, Speed Attack, Daily Challenge, Memory, Cafe Bills aur BODMAS khelo!",
       playLevelBtn: "Khelo Level",
+      proBtn: "PRO Mode",
       battleBtn: "2-Player Battle",
       brainModesTitle: "Brain & Math Modes",
       brainModesHint: "🪙 Coins & Badges kamao!",
@@ -168,7 +174,7 @@
       accuracyLabel: "Accuracy",
       coinsEarnedLabel: "Coins",
       puFreeze: "Freeze",
-      puLife: "+Life",
+      puSkip: "Skip",
       hintBtn: "Hint",
       p1Label: "Player 1 Ka Naam",
       p2Label: "Player 2 Ka Naam",
@@ -202,6 +208,10 @@
       autoCheckHint: "Sahi digit type hote hi turant check ho jaye",
       levelFinishLabel: "Level Finish & Next Level Prompt",
       levelFinishHint: "ON: 20+ Qs ke baad Continue ya Next Level pucho. OFF: Unlimited chalta rahe.",
+      mistakeRuleLabel: "Galat Jawab Hone Par",
+      mistakeRuleHint: "Chuno ki galat jawab par wahi sawal rahe ya extra sawal jude",
+      mistakeRetryOpt: "🔁 Sahi Hone Tak Wahi Q",
+      mistakeExtraOpt: "➕ +1 Extra Q",
       musicLabel: "Background Music",
       musicHint: "Khelte waqt halka calm music",
       voiceLabel: "Voice Praise",
@@ -235,6 +245,7 @@
       heroTitle: "अपना दिमागी गणित मज़बूत बनाएं!",
       heroDesc: "लेवल 1 (0–10) से मेंटल लेजेंड तक जाएं! बॉस राउंड, 2-प्लेयर मुकाबला, स्पीड अटैक, डेली चैलेंज, मेमोरी, कैफे बिल और BODMAS खेलें!",
       playLevelBtn: "खेलें लेवल",
+      proBtn: "PRO मोड",
       battleBtn: "2-प्लेयर मुकाबला",
       brainModesTitle: "ब्रेन और गणित मोड्स",
       brainModesHint: "🪙 सिक्के व बैज कमाएं!",
@@ -259,7 +270,7 @@
       accuracyLabel: "सटीकता",
       coinsEarnedLabel: "सिक्के",
       puFreeze: "फ्रीज़",
-      puLife: "+लाइफ",
+      puSkip: "स्किप",
       hintBtn: "हिंट",
       p1Label: "खिलाड़ी 1 का नाम",
       p2Label: "खिलाड़ी 2 का नाम",
@@ -293,6 +304,10 @@
       autoCheckHint: "सही अंक लिखते ही तुरंत जांच हो जाए",
       levelFinishLabel: "लेवल पूरा व अगला लेवल विकल्प",
       levelFinishHint: "ON: 20+ प्रश्नों के बाद जारी रखें या अगला लेवल। OFF: अनलिमिटेड प्रश्न।",
+      mistakeRuleLabel: "गलत उत्तर होने पर",
+      mistakeRuleHint: "चुनें कि गलत होने पर वही प्रश्न रहे या नया अतिरिक्त प्रश्न जुड़े",
+      mistakeRetryOpt: "🔁 सही होने तक वही प्रश्न",
+      mistakeExtraOpt: "➕ +1 अतिरिक्त प्रश्न",
       musicLabel: "बैकग्राउंड म्यूज़िक",
       musicHint: "खेलते समय हल्का मधुर संगीत",
       voiceLabel: "आवाज़ प्रोत्साहन",
@@ -349,6 +364,7 @@
       inputMode: "keypad",
       autoSubmit: false,
       levelFinishEnabled: true,
+      mistakeRule: "retry", // "retry" | "extra"
       adaptiveEnabled: true,
       musicEnabled: false,
       voiceEnabled: false,
@@ -394,6 +410,7 @@
     dailyStatusPill: document.getElementById("daily-status-pill"),
     dailySubText: document.getElementById("daily-sub-text"),
     speedBestPill: document.getElementById("speed-best-pill"),
+    btnModePro: document.getElementById("btn-mode-pro"),
     btnModeBattle: document.getElementById("btn-mode-battle"),
     btnModeDaily: document.getElementById("btn-mode-daily"),
     btnModeSpeed: document.getElementById("btn-mode-speed"),
@@ -452,7 +469,7 @@
     powerupsBar: document.getElementById("powerups-bar"),
     btnPuFreeze: document.getElementById("btn-pu-freeze"),
     btnPuFifty: document.getElementById("btn-pu-fifty"),
-    btnPuLife: document.getElementById("btn-pu-life"),
+    btnPuSkip: document.getElementById("btn-pu-skip"),
 
     keypadPanel: document.getElementById("keypad-panel"),
     optionsPanel: document.getElementById("options-panel"),
@@ -504,6 +521,7 @@
     autoSubmitRow: document.getElementById("auto-submit-row"),
     toggleAutoSubmit: document.getElementById("toggle-auto-submit"),
     toggleLevelFinish: document.getElementById("toggle-level-finish"),
+    settingMistakeRule: document.getElementById("setting-mistake-rule"),
     toggleMusic: document.getElementById("toggle-music"),
     toggleVoice: document.getElementById("toggle-voice"),
     settingTimerMode: document.getElementById("setting-timer-mode"),
@@ -1031,7 +1049,43 @@
     return { kind: "prompt", prompt: `${f.num}/${f.den} of ${whole} = ?`, answer: (whole / f.den) * f.num, hint: `Divide ${whole} ÷ ${f.den} = ${whole / f.den}` };
   }
 
+  function generateProQuestion(preferredOp) {
+    const roll = randInt(1, 5);
+    if (roll <= 2) {
+      // Hardest Level 8 Mental Legend arithmetic
+      return { ...generateMentalLegendCandidate(preferredOp || pickOne(["+", "-", "*", "/"])), bossWave: true };
+    }
+    if (roll === 3) {
+      // Hard Missing Number
+      const base = generateMentalLegendCandidate(preferredOp || pickOne(["+", "-", "*", "/"]));
+      const slot = randInt(0, 1) === 0 ? "left" : "right";
+      return { ...base, bossWave: true, missingSlot: slot, answer: slot === "left" ? base.left : base.right };
+    }
+    if (roll === 4) {
+      // Hard BODMAS / % / Fraction
+      const type = randInt(1, 3);
+      if (type === 1) {
+        const a = randInt(12, 48), b = randInt(6, 15), c = randInt(4, 12);
+        return { kind: "prompt", bossWave: true, prompt: `${a} + ${b} × ${c} = ?`, answer: a + b * c, hint: `Multiply ${b} × ${c} first!` };
+      }
+      if (type === 2) {
+        const pct = pickOne([15, 25, 30, 40, 75]);
+        const mult = pct === 25 || pct === 75 ? 4 : 20;
+        const base = randInt(4, 24) * mult;
+        return { kind: "prompt", bossWave: true, prompt: `${pct}% of ${base} = ?`, answer: (base * pct) / 100, hint: `Break ${pct}% into 10% + 5% or quarter!` };
+      }
+      const c = randInt(4, 12), ans = randInt(12, 35), total = c * ans, a = randInt(15, total - 15);
+      return { kind: "prompt", bossWave: true, prompt: `(${a} + ${total - a}) ÷ ${c} = ?`, answer: ans, hint: `Inside brackets = ${total}` };
+    }
+    // Hard Compare
+    const leftE = makeSimpleExpr(4);
+    const rightE = makeSimpleExpr(4);
+    const ans = leftE.val < rightE.val ? "<" : leftE.val > rightE.val ? ">" : "=";
+    return { kind: "compare", bossWave: true, left: leftE.text, right: rightE.text, answer: ans, hint: `Left = ${leftE.val}` };
+  }
+
   function generateModeCandidate(sess, preferredOp) {
+    if (sess.mode === "pro") return generateProQuestion(preferredOp);
     if (sess.mode === "tables") {
       const tableNum = sess.tableChoice === "mix" ? randInt(2, 20) : sess.tableChoice;
       const mult = randInt(1, 20);
@@ -1225,6 +1279,9 @@
 
     if (carrySession && session) {
       session.currentIndex = 0;
+      session.attempts = 0;
+      session.wrongCount = 0;
+      session.wrongOnCurrent = false;
       session.hearts = session.maxHearts;
       session.mistakes = [];
       session.correctCount = 0;
@@ -1234,7 +1291,8 @@
       session.coinsEarned = 0;
     } else {
       let totalQ = cfg.questions, hearts = cfg.hearts, labelName = `Level ${cfg.level}`, rangeTag = cfg.rangeText;
-      if (mode === "daily") { totalQ = 15; hearts = 3; labelName = t("modeDailyTitle"); rangeTag = getTodayKey(); }
+      if (mode === "pro") { totalQ = 30; hearts = 0; labelName = t("proBtn"); rangeTag = "Hardest 🔥"; }
+      else if (mode === "daily") { totalQ = 15; hearts = 3; labelName = t("modeDailyTitle"); rangeTag = getTodayKey(); }
       else if (mode === "speed") { totalQ = 999; hearts = 0; labelName = t("modeSpeedTitle"); rangeTag = "60s"; }
       else if (mode === "tables") { totalQ = 20; hearts = 3; labelName = t("modeTablesTitle"); rangeTag = tableChoice === "mix" ? "2–20 Mix" : `Table ${tableChoice}`; }
       else if (mode === "missing") { totalQ = 20; hearts = 3; labelName = t("modeMissingTitle"); rangeTag = "7×?=56"; }
@@ -1260,6 +1318,9 @@
         totalQuestions: totalQ,
         unlimited: isUnlimited,
         currentIndex: 0,
+        attempts: 0,
+        wrongCount: 0,
+        wrongOnCurrent: false,
         hearts,
         maxHearts: hearts,
         score: 0,
@@ -1339,7 +1400,7 @@
     if (
       session.mode !== "speed" &&
       !session.unlimited &&
-      ((session.mode !== "battle" && session.hearts <= 0) || session.currentIndex >= session.totalQuestions)
+      session.currentIndex >= session.totalQuestions
     ) {
       finishLevel();
       return;
@@ -1349,6 +1410,7 @@
     session.typedInput = "";
     session.fiftyUsedOnCurrent = false;
     session.frozenCurrentQuestion = false;
+    session.wrongOnCurrent = false;
     session.currentQuestion = generateQuestionForSession(session);
     session.lastOp = session.currentQuestion.op || null;
     if (session.mode !== "speed") session.timeLeft = appState.settings.timerSeconds;
@@ -1478,7 +1540,7 @@
       const clamped = Math.min(shownIndex, session.totalQuestions);
       el.progressBar.style.width = `${(clamped / session.totalQuestions) * 100}%`;
       el.hudProgressText.textContent = `${clamped} / ${session.totalQuestions}`;
-      el.hudHearts.textContent = "❤️".repeat(session.hearts) + "🖤".repeat(Math.max(0, session.maxHearts - session.hearts));
+      el.hudHearts.textContent = session.wrongCount === 0 ? "✨ 0 Err" : `⚠️ ${session.wrongCount} Err`;
     }
 
     el.hudCoins.textContent = prog().coins;
@@ -1510,13 +1572,7 @@
       (session.mode === "speed" || (appState.settings.timerSeconds > 0 && !session.frozenCurrentQuestion))
     );
     el.btnPuFifty.disabled = !(!session.locked && !isCompare && coins >= 15 && !session.fiftyUsedOnCurrent);
-    el.btnPuLife.disabled = !(
-      !session.locked &&
-      coins >= 25 &&
-      session.mode !== "speed" &&
-      !session.unlimited &&
-      session.hearts < session.maxHearts
-    );
+    el.btnPuSkip.disabled = !(!session.locked && coins >= 25 && session.mode !== "speed");
   }
 
   /* -------------------- Power-Up Actions -------------------- */
@@ -1563,16 +1619,25 @@
     updatePowerUpButtons();
   }
 
-  function useExtraLife() {
-    if (!session || el.btnPuLife.disabled) return;
+  function useSkip() {
+    if (!session || el.btnPuSkip.disabled) return;
     prog().coins -= 25;
-    session.hearts = Math.min(session.maxHearts, session.hearts + 1);
+    session.locked = true;
+    stopTimer();
     saveState();
     playTone("powerup");
-    setMascot("❤️", "+1 Heart!");
-    el.lcdFeedback.textContent = "❤️ Extra heart restored!";
+    const q = session.currentQuestion;
+    setMascot("⏭️", "Skipped");
+    el.lcdFeedback.textContent = `⏭️ Skipped! Ans: ${q.answer}`;
+    session.currentIndex++;
     updateHud();
     updatePowerUpButtons();
+    setTimeout(() => {
+      if (session) {
+        Array.from(el.comparePanel.children).forEach((b) => b.classList.remove("correct", "wrong", "eliminated"));
+        nextQuestion();
+      }
+    }, 750);
   }
 
   /* -------------------- Timers -------------------- */
@@ -1673,13 +1738,13 @@
     session.typedInput = String(value);
     renderQuestionBody();
     if (btnEl) btnEl.classList.add(isCorrect ? "correct" : "wrong");
-    if (!isCorrect) {
+    if (!isCorrect && (appState.settings.mistakeRule === "extra" || session.mode === "speed" || session.mode === "battle")) {
       const rightBtn = Array.from(el.optionsPanel.children).find(
         (b) => Number(b.dataset.value) === session.currentQuestion.answer
       );
       if (rightBtn) rightBtn.classList.add("correct");
     }
-    handleAnswerResult(isCorrect, value);
+    handleAnswerResult(isCorrect, value, null, btnEl);
   }
 
   function handleCompareSelect(symbol, btnEl) {
@@ -1689,16 +1754,17 @@
     renderQuestionBody();
     Array.from(el.comparePanel.children).forEach((b) => b.classList.remove("correct", "wrong"));
     if (btnEl) btnEl.classList.add(isCorrect ? "correct" : "wrong");
-    if (!isCorrect) {
+    if (!isCorrect && (appState.settings.mistakeRule === "extra" || session.mode === "speed" || session.mode === "battle")) {
       const rightBtn = Array.from(el.comparePanel.children).find((b) => b.dataset.cmp === session.currentQuestion.answer);
       if (rightBtn) rightBtn.classList.add("correct");
     }
-    handleAnswerResult(isCorrect, symbol);
+    handleAnswerResult(isCorrect, symbol, null, btnEl);
   }
 
-  function handleAnswerResult(isCorrect, givenValue, customReason) {
+  function handleAnswerResult(isCorrect, givenValue, customReason, clickedBtn) {
     if (!session || session.locked) return;
     session.locked = true;
+    session.attempts++;
     if (session.mode !== "speed") stopTimer();
 
     const q = session.currentQuestion;
@@ -1735,11 +1801,32 @@
       setMascot(session.streak >= 3 ? "🤩" : getActiveMascotEmoji(), session.streak >= 3 ? t("mascotStreak") : t("mascotGreat"));
       el.lcdScreen.classList.add("flash-correct");
       speakPraise(session.streak);
-    } else {
-      playTone("wrong");
-      if (session.mode !== "speed" && session.mode !== "battle" && !session.unlimited) session.hearts--;
-      session.streak = 0;
 
+      const p = prog();
+      if (session.mode === "speed" && session.score > p.speedBestScore) p.speedBestScore = session.score;
+      else if (session.mode !== "battle" && session.score > p.bestScore) p.bestScore = session.score;
+      saveState();
+
+      session.currentIndex++;
+      updateHud();
+      updatePowerUpButtons();
+
+      const delay = session.mode === "speed" ? 320 : 680;
+      setTimeout(() => {
+        if (session) {
+          Array.from(el.comparePanel.children).forEach((b) => b.classList.remove("correct", "wrong", "eliminated"));
+          nextQuestion();
+        }
+      }, delay);
+      return;
+    }
+
+    // Wrong Answer Handling
+    playTone("wrong");
+    session.wrongCount++;
+    session.streak = 0;
+
+    if (!session.wrongOnCurrent) {
       const exprText =
         q.kind === "compare"
           ? `${q.left} ? ${q.right}`
@@ -1747,28 +1834,54 @@
           ? q.prompt
           : `${q.left} ${OP_SYMBOLS[q.op]} ${q.right} = ${q.result}`;
       session.mistakes.push({ expr: exprText, answer: q.answer, given: givenValue });
-
-      setMascot("🐥", t("mascotOops"));
-      el.lcdScreen.classList.add("flash-wrong");
-      el.lcdFeedback.textContent = `${customReason || t("mascotOops")} Ans: ${q.answer}`;
     }
 
-    const p = prog();
-    if (session.mode === "speed" && session.score > p.speedBestScore) p.speedBestScore = session.score;
-    else if (session.mode !== "battle" && session.score > p.bestScore) p.bestScore = session.score;
-    saveState();
-
+    setMascot("🐥", t("mascotOops"));
+    el.lcdScreen.classList.add("flash-wrong");
     updateHud();
     updatePowerUpButtons();
-    session.currentIndex++;
 
-    const delay = session.mode === "speed" ? (isCorrect ? 320 : 650) : isCorrect ? 680 : 1200;
-    setTimeout(() => {
-      if (session) {
-        Array.from(el.comparePanel.children).forEach((b) => b.classList.remove("correct", "wrong"));
-        nextQuestion();
-      }
-    }, delay);
+    // Speed & 2-Player Battle advance normally
+    if (session.mode === "speed" || session.mode === "battle") {
+      el.lcdFeedback.textContent = `${customReason || t("mascotOops")} Ans: ${q.answer}`;
+      session.currentIndex++;
+      setTimeout(() => {
+        if (session) {
+          Array.from(el.comparePanel.children).forEach((b) => b.classList.remove("correct", "wrong", "eliminated"));
+          nextQuestion();
+        }
+      }, session.mode === "speed" ? 600 : 1050);
+      return;
+    }
+
+    // Solo Modes: Retry Same Q vs +1 Extra Q
+    if (appState.settings.mistakeRule === "retry") {
+      session.wrongOnCurrent = true;
+      el.lcdFeedback.textContent = `${customReason || "Try again!"} 💡 ${q.hintText}`;
+      setTimeout(() => {
+        if (!session) return;
+        session.locked = false;
+        session.typedInput = "";
+        el.lcdScreen.classList.remove("flash-wrong");
+        if (clickedBtn) {
+          clickedBtn.classList.remove("wrong");
+          clickedBtn.classList.add("eliminated");
+        }
+        renderQuestionBody();
+        updatePowerUpButtons();
+        questionShownAt = performance.now();
+        if (!session.frozenCurrentQuestion) startQuestionTimer();
+      }, 780);
+    } else {
+      // +1 Extra Q: show answer & load a fresh question WITHOUT advancing currentIndex
+      el.lcdFeedback.textContent = `${customReason || t("mascotOops")} Ans: ${q.answer} • (+1 Q)`;
+      setTimeout(() => {
+        if (session) {
+          Array.from(el.comparePanel.children).forEach((b) => b.classList.remove("correct", "wrong", "eliminated"));
+          nextQuestion();
+        }
+      }, 1150);
+    }
   }
 
   /* -------------------- Finish, Summary & Share Card -------------------- */
@@ -1781,9 +1894,9 @@
     const mode = session.mode;
     const lvl = session.levelConfig.level;
     const isFinalLevel = mode === "classic" && lvl >= MAX_LEVEL;
-    const passed = mode === "speed" ? session.correctCount > 0 : mode === "battle" ? true : session.hearts > 0;
-    const attempted = Math.max(1, session.currentIndex);
-    const accuracy = Math.round((session.correctCount / attempted) * 100);
+    const passed = mode === "speed" ? session.correctCount > 0 : true;
+    const attempted = Math.max(1, session.attempts || session.currentIndex);
+    const accuracy = Math.min(100, Math.round((session.correctCount / attempted) * 100));
 
     let bonusCoins = 0;
     let stars = 0;
@@ -1793,18 +1906,22 @@
       if (["pattern", "compare", "word"].includes(mode)) unlockBadge("explorer");
     }
 
+    const starCount = accuracy >= 95 ? 3 : accuracy >= 75 ? 2 : 1;
+
     if (mode === "classic" && passed) {
-      if (session.hearts === session.maxHearts && accuracy >= 90) stars = 3;
-      else if (session.hearts >= Math.max(2, session.maxHearts - 1)) stars = 2;
-      else stars = 1;
+      stars = starCount;
       if (accuracy === 100) unlockBadge("perfect_lvl");
       if (isFinalLevel) unlockBadge("legend");
       bonusCoins = 15 + stars * 5;
       p.starsByLevel[String(lvl)] = Math.max(p.starsByLevel[String(lvl)] || 0, stars);
       if (isFinalLevel) p.completedAll = true;
       else if (lvl >= p.unlockedLevel) p.unlockedLevel = lvl + 1;
+    } else if (mode === "pro" && passed) {
+      stars = starCount;
+      bonusCoins = 35;
+      if (accuracy === 100) unlockBadge("perfect_lvl");
     } else if (mode === "daily" && passed) {
-      stars = session.hearts === 3 ? 3 : session.hearts === 2 ? 2 : 1;
+      stars = starCount;
       const today = getTodayKey();
       if (p.dailyCompletedDate !== today) {
         p.dailyStreak = p.dailyCompletedDate === getYesterdayKey() ? p.dailyStreak + 1 : 1;
@@ -1815,7 +1932,7 @@
       }
       if (p.dailyStreak >= 3) unlockBadge("daily_3");
     } else if (["tables", "missing", "pattern", "compare", "word", "advanced"].includes(mode) && passed) {
-      stars = session.hearts === 3 ? 3 : session.hearts === 2 ? 2 : 1;
+      stars = starCount;
       bonusCoins = 20;
     } else if (mode === "speed") {
       bonusCoins = Math.min(35, Math.floor(session.correctCount * 1.5));
@@ -2149,6 +2266,7 @@
     el.autoSubmitRow.classList.toggle("hidden", s.inputMode !== "keypad");
     el.toggleAutoSubmit.checked = s.autoSubmit;
     el.toggleLevelFinish.checked = s.levelFinishEnabled;
+    el.settingMistakeRule.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.value === s.mistakeRule));
     el.toggleMusic.checked = s.musicEnabled;
     el.toggleVoice.checked = s.voiceEnabled;
     el.settingTimerMode.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", Number(b.dataset.value) === s.timerSeconds));
@@ -2267,6 +2385,8 @@
       startGame({ mode: "classic", levelNumber: prog().unlockedLevel });
     });
 
+    el.btnModePro.addEventListener("click", () => { playTone("click"); startGame({ mode: "pro" }); });
+
     el.btnModeBattle.addEventListener("click", () => { playTone("click"); el.modalBattle.classList.remove("hidden"); });
     el.btnCloseBattle.addEventListener("click", () => el.modalBattle.classList.add("hidden"));
     el.battleTierSelect.addEventListener("click", (e) => {
@@ -2306,7 +2426,7 @@
 
     el.btnPuFreeze.addEventListener("click", useFreeze);
     el.btnPuFifty.addEventListener("click", useFiftyFifty);
-    el.btnPuLife.addEventListener("click", useExtraLife);
+    el.btnPuSkip.addEventListener("click", useSkip);
 
     el.comparePanel.querySelectorAll(".compare-btn").forEach((btn) => {
       btn.addEventListener("click", () => handleCompareSelect(btn.dataset.cmp, btn));
@@ -2339,6 +2459,12 @@
 
     el.toggleAutoSubmit.addEventListener("change", (e) => { appState.settings.autoSubmit = e.target.checked; saveState(); });
     el.toggleLevelFinish.addEventListener("change", (e) => { appState.settings.levelFinishEnabled = e.target.checked; saveState(); playTone("click"); });
+    el.settingMistakeRule.addEventListener("click", (e) => {
+      const btn = e.target.closest(".seg-btn");
+      if (!btn) return;
+      appState.settings.mistakeRule = btn.dataset.value;
+      saveState(); syncSettingsModalUI(); playTone("click");
+    });
     el.toggleMusic.addEventListener("change", (e) => { appState.settings.musicEnabled = e.target.checked; saveState(); syncBackgroundMusic(); });
     el.toggleVoice.addEventListener("change", (e) => { appState.settings.voiceEnabled = e.target.checked; saveState(); });
 
